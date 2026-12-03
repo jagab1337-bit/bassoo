@@ -1,0 +1,95 @@
+export const VENUE = {
+  officialName: "BASSOO COFFEE BAR",
+  brandTitle: "Bassoo Siargao Coffee Bar",
+  shortName: "BASSOO",
+  taglineDay: "Specialty Cafe · All-Day Brunch · Air-Conditioned Sanctuary",
+  taglineNight: "Signature Cocktails · Fine Cigars · 2nd-Floor Island Lounge",
+  address: {
+    street: "Tourism Road, Barangay 3 Poblacion",
+    locality: "General Luna",
+    region: "Surigao del Norte",
+    postalCode: "8419",
+    plusCode: "Q5P6+44 General Luna, Surigao del Norte, Philippines",
+    country: "Philippines",
+    countryCode: "PH",
+    full: "Tourism Road, Barangay 3 Poblacion, General Luna, Surigao del Norte, Philippines 8419",
+    wayfindingHeadline: "2nd Floor, near Prime Fit",
+    wayfindingDetail:
+      "Above Daytwelve Tattoo Studio on Tourism Road — look up for the glowing red BASSOO lightbox sign.",
+  },
+  coordinates: {
+    lat: 9.7852908,
+    lng: 126.1603276,
+  },
+  googleMaps: {
+    cid: "13845525363862269242",
+    placeId: "ChIJE2axo5z3AzMROu2rMfYvJcA",
+    placeUrl: "https://maps.google.com/maps?cid=13845525363862269242",
+    embedUrl:
+      "https://maps.google.com/maps?cid=13845525363862269242&output=embed",
+    directionsUrl:
+      "https://www.google.com/maps/dir/?api=1&destination=BASSOO+COFFEE+BAR+General+Luna+Siargao&destination_place_id=ChIJE2axo5z3AzMROu2rMfYvJcA",
+    writeReviewUrl:
+      "https://search.google.com/local/writereview?placeid=ChIJE2axo5z3AzMROu2rMfYvJcA",
+  },
+  contact: {
+    phoneDisplay: "+63 950 173 4527",
+    phoneTel: "tel:+639501734527",
+    phoneRaw: "+639501734527",
+    whatsappUrl: "https://wa.me/639501734527",
+    instagramHandle: "@bassoo_siargao",
+    instagramUrl: "https://www.instagram.com/bassoo_siargao/",
+    instagramDmUrl: "https://ig.me/m/bassoo_siargao",
+    threadsUrl: "https://www.threads.net/@bassoo_siargao",
+    facebookName: "Bassoo CoffeeBar",
+    facebookUrl: "https://www.facebook.com/profile.php?id=61593654096737",
+    messengerUrl: "https://www.facebook.com/profile.php?id=61593654096737",
+  },
+  hours: {
+    summary: "OPEN TUE–SUN · 09:00 – 02:00 · CLOSED MONDAYS",
+    operatingDays: "Tuesday – Sunday: 9:00 AM – 2:00 AM",
+    closedDays: "Monday: Closed",
+    windows: [
+      {
+        id: "cafe",
+        label: "Specialty Cafe",
+        days: "Tuesday – Sunday",
+        time: "9:00 AM – 5:00 PM",
+        note: "Espresso bar, iced lattes, breakfast plates & chilled AC.",
+      },
+      {
+        id: "happy-hour",
+        label: "Happy Hours · Buy 1 Take 1",
+        days: "Tuesday – Sunday",
+        time: "4:00 PM – 8:00 PM",
+        note: "Buy 1 Take 1 on selected classic & Siargao signature cocktails.",
+      },
+      {
+        id: "cocktails",
+        label: "Cocktails, Steaks & Cigars",
+        days: "Tuesday – Sunday",
+        time: "5:00 PM – 2:00 AM",
+        note: "Dinner steaks, top-shelf spirits, hand-rolled cigars & balcony breeze.",
+      },
+      {
+        id: "monday",
+        label: "Rest Day",
+        days: "Monday",
+        time: "Closed",
+        note: "Closed Mondays — doors reopen Tuesday at 9:00 AM.",
+      },
+    ],
+  },
+  rating: {
+    score: "5.0",
+    max: "5.0",
+    reviewCount: 4,
+    platform: "Google",
+  },
+  highlights: [
+    "Air-conditioned indoor sanctuary",
+    "2nd-floor open-air tropical balcony",
+    "Dine-in · Takeout · Delivery",
+    "Specialty espresso to 2 AM cocktails & cigars",
+  ],
+} as const;

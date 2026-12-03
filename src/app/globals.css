@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+:root {
+  /* Bassoo Brand Palette */
+  --bassoo-espresso: #180e0c;
+  --bassoo-oxblood: #2a0b0b;
+  --bassoo-crimson: #4a1212;
+  --bassoo-cream: #f7f3ec;
+  --bassoo-sand: #eae2d6;
+  --bassoo-amber: #d48c2e;
+  --bassoo-amber-soft: #e4a853;
+  --bassoo-terracotta: #7a2323;
+
+  /* Mode-Adaptive Hero & Chrome Tokens (Default: Night until hydrated/scripted) */
+  --chrome-bg: rgba(24, 14, 12, 0.88);
+  --chrome-border: rgba(247, 243, 236, 0.12);
+  --chrome-text: #f7f3ec;
+  --chrome-muted: rgba(247, 243, 236, 0.68);
+
+  --hero-bg: #1f0a09;
+  --hero-bg-secondary: #2a0b0b;
+  --hero-text: #f7f3ec;
+  --hero-muted: rgba(247, 243, 236, 0.72);
+  --hero-accent: #d48c2e;
+  --hero-border: rgba(247, 243, 236, 0.16);
+  --hero-btn-bg: #f7f3ec;
+  --hero-btn-text: #180e0c;
+}
+
+html[data-mode="day"] {
+  --chrome-bg: rgba(247, 243, 236, 0.9);
+  --chrome-border: rgba(42, 11, 11, 0.12);
+  --chrome-text: #2a0b0b;
+  --chrome-muted: rgba(42, 11, 11, 0.68);
+
+  --hero-bg: #f7f3ec;
+  --hero-bg-secondary: #eae2d6;
+  --hero-text: #2a0b0b;
+  --hero-muted: rgba(42, 11, 11, 0.74);
+  --hero-accent: #8c271e;
+  --hero-border: rgba(42, 11, 11, 0.18);
+  --hero-btn-bg: #2a0b0b;
+  --hero-btn-text: #f7f3ec;
+}
+
+@theme inline {
+  --color-espresso: var(--bassoo-espresso);
+  --color-oxblood: var(--bassoo-oxblood);
+  --color-crimson: var(--bassoo-crimson);
+  --color-cream: var(--bassoo-cream);
+  --color-sand: var(--bassoo-sand);
+  --color-amber: var(--bassoo-amber);
+  --color-amber-soft: var(--bassoo-amber-soft);
+  --color-terracotta: var(--bassoo-terracotta);
+
+  --font-serif: var(--font-cormorant), Georgia, Cambria, "Times New Roman", serif;
+  --font-sans: var(--font-jakarta), system-ui, -apple-system, sans-serif;
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bassoo-espresso);
+  color: var(--bassoo-cream);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  font-family: var(--font-sans);
+  background-color: var(--bassoo-espresso);
+  color: var(--bassoo-cream);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+  transition:
+    background-color 500ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 500ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Subtle warm paper/linen grain texture for authentic editorial depth */
+.editorial-grain {
+  position: relative;
+}
+
+.editorial-grain::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.032;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  z-index: 1;
+}
+
+/* Tracked uppercase editorial micro-labels */
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.6875rem;
+  line-height: 1.4;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+/* Display editorial headlines */
+.editorial-heading {
+  font-family: var(--font-serif);
+  font-weight: 400;
+  letter-spacing: -0.018em;
+  line-height: 1.06;
+}
+
+/* Smooth theme-aware transitions on hero & navigation */
+.mode-transition {
+  transition:
+    background-color 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    color 550ms cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 550ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Hide scrollbars cleanly on horizontal tab strips */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Print optimization for /menu and /menu/qr */
+@media print {
+  .no-print {
+    display: none !important;
+  }
+  body {
+    background: #ffffff !important;
+    color: #180e0c !important;
+  }
+}
