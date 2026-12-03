@@ -43,6 +43,20 @@ html[data-mode="day"] {
   --hero-btn-text: #f7f3ec;
 }
 
+/* Zero-flash Day/Night transparent brand mark swap */
+.logo-day {
+  display: none;
+}
+.logo-night {
+  display: block;
+}
+html[data-mode="day"] .logo-day {
+  display: block;
+}
+html[data-mode="day"] .logo-night {
+  display: none;
+}
+
 @theme inline {
   --color-espresso: var(--bassoo-espresso);
   --color-oxblood: var(--bassoo-oxblood);

@@ -75,9 +75,10 @@ export function HumidorVault() {
             </h2>
             <p className="mt-4 max-w-2xl text-sm leading-relaxed text-cream/72 sm:text-[15px]">
               Conditioned cedar-box cigars paired with Suntory&apos;s Yamazaki
-              Distiller&apos;s Reserve, Clase Azul Reposado, Oaxacan 400 Conejos
-              Mezcal, Havana Club 7, Martinique&apos;s Rhum J.M, and Philippine
-              small-batch Kasa Kaña Morena.
+              Distiller&apos;s Reserve, Nikka Coffey Grain Whisky, Clase Azul
+              Reposado, Oaxacan 400 Conejos Mezcal, Havana Club 7,
+              Martinique&apos;s Rhum J.M V.S.O.P, and Philippine small-batch
+              Kasa Kaña Morena.
             </p>
           </div>
 
@@ -154,7 +155,7 @@ export function HumidorVault() {
                     asset={MEDIA[item.mediaSlot]}
                     compact
                     sizes="(max-width: 640px) 88vw, (max-width: 1024px) 50vw, 33vw"
-                    className="aspect-[16/11] w-full"
+                    className="aspect-[4/3] w-full"
                   />
 
                   <div className="flex flex-1 flex-col justify-between p-6">

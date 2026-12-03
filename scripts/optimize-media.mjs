@@ -110,24 +110,6 @@ const SCRAPED_SOURCES = [
 // Non-generative detail crops extracted from Bassoo's 1536x2048 owner photos
 const DETAIL_CROPS = [
   {
-    id: "spirit-yamazaki",
-    fromId: "hero-day",
-    extract: { left: 820, top: 165, width: 716, height: 490 },
-    desc: "Backlit shelf crop showing The Yamazaki Distiller's Reserve, Kurayoshi, Nikka, Hibiki, and Clase Azul",
-  },
-  {
-    id: "spirit-kasa-kana",
-    fromId: "hero-day",
-    extract: { left: 930, top: 470, width: 606, height: 420 },
-    desc: "Backlit shelf crop showing Kasa Kaña Morena, Havana Club 7, and Rhum J.M",
-  },
-  {
-    id: "spirit-clase-azul",
-    fromId: "sig-cloud-9",
-    extract: { left: 840, top: 290, width: 696, height: 475 },
-    desc: "Backlit shelf crop showing Clase Azul Reposado decanters and Mexican agave spirits",
-  },
-  {
     id: "sig-blue-cocktail",
     fromId: "cocktails-pair",
     extract: { left: 30, top: 760, width: 780, height: 1120 },

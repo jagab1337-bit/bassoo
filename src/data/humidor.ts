@@ -35,6 +35,17 @@ export const HUMIDOR_VAULT_ITEMS: VaultItem[] = [
     mediaSlot: "spiritYamazaki",
   },
   {
+    id: "nikka-coffey-grain",
+    category: "whisky",
+    categoryLabel: "Japanese Grain Whisky",
+    name: "Nikka Coffey Grain Whisky",
+    origin: "Miyagikyo Distillery · Sendai, Japan",
+    tastingNotes: "Silky sweet corn, tropical mango, toasted coconut, bourbon vanilla & caramel.",
+    pairingSuggestion:
+      "Pour neat over a large rock or alongside a creamy afternoon espresso and mild balcony cigar.",
+    mediaSlot: "spiritNikkaCoffey",
+  },
+  {
     id: "clase-azul-reposado",
     category: "agave",
     categoryLabel: "Ultra-Premium Tequila",
@@ -71,7 +82,7 @@ export const HUMIDOR_VAULT_ITEMS: VaultItem[] = [
     id: "rhum-jm",
     category: "rum",
     categoryLabel: "AOC Rhum Agricole",
-    name: "Rhum J.M",
+    name: "Rhum J.M V.S.O.P",
     origin: "Macouba, Martinique",
     tastingNotes: "Pressed sugarcane juice, charred bourbon barrel, nutmeg & dried fig.",
     pairingSuggestion:
@@ -83,8 +94,8 @@ export const HUMIDOR_VAULT_ITEMS: VaultItem[] = [
     category: "rum",
     categoryLabel: "Filipino Craft Rum",
     name: "Kasa Kaña Morena",
-    origin: "Philippine Archipelago",
-    tastingNotes: "Sun-darkened cane molasses, toasted coconut husk, warm vanilla & spice.",
+    origin: "Bukidnon · Philippine Archipelago",
+    tastingNotes: "Fresh-pressed sugarcane, toasted coconut husk, rainforest oak & warm spice.",
     pairingSuggestion:
       "A proud Philippine small-batch pour — exceptional neat beside a hand-rolled cigar or Spanish Latté.",
     mediaSlot: "spiritKasaKana",

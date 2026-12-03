@@ -39,26 +39,35 @@ export function Header() {
         <Link
           href="/"
           id="header-logo-link"
-          className="group flex items-center gap-3 focus:outline-none"
+          className="group flex shrink-0 items-center gap-3 focus:outline-none"
         >
-          {MEDIA.avatar.src ? (
-            <span className="relative h-9 w-9 overflow-hidden rounded-full border border-current/20">
+          {MEDIA.brandMarkDay.src && MEDIA.brandMarkNight.src ? (
+            <span className="relative flex h-9 w-12 shrink-0 items-center justify-center sm:h-10 sm:w-14">
               <Image
-                src={MEDIA.avatar.src}
+                src={MEDIA.brandMarkDay.src}
                 alt="BASSOO Siargao emblem"
                 fill
-                sizes="36px"
-                className="object-cover"
+                sizes="56px"
+                priority
+                className="logo-day object-contain transition-transform duration-300 group-hover:scale-[1.04]"
+              />
+              <Image
+                src={MEDIA.brandMarkNight.src}
+                alt="BASSOO Siargao emblem"
+                fill
+                sizes="56px"
+                priority
+                className="logo-night object-contain transition-transform duration-300 group-hover:scale-[1.04]"
               />
             </span>
           ) : null}
           <span className="flex flex-col">
-            <span className="font-serif text-xl font-medium tracking-[0.24em] uppercase sm:text-[22px]">
+            <span className="font-serif text-xl leading-none font-medium tracking-[0.24em] whitespace-nowrap uppercase sm:text-[22px]">
               BASSOO
             </span>
             <span
               style={{ color: "var(--chrome-muted)" }}
-              className="hidden text-[9px] tracking-[0.26em] uppercase sm:block"
+              className="mt-1 hidden text-[9px] leading-none tracking-[0.24em] whitespace-nowrap uppercase sm:block"
             >
               Siargao · Coffee &amp; Bar
             </span>

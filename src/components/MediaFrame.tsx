@@ -46,6 +46,36 @@ export function MediaFrame({
     );
   }
 
+  if (asset.src && asset.presentation === "bottle") {
+    return (
+      <div
+        className={`relative overflow-hidden bg-[#1C100E] ${className}`}
+        style={{
+          backgroundImage:
+            "radial-gradient(ellipse 68% 62% at 50% 48%, rgba(212, 140, 46, 0.22) 0%, rgba(122, 35, 35, 0.14) 48%, rgba(28, 16, 14, 0.96) 100%)",
+        }}
+      >
+        {/* Subtle studio pedestal glow */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/45 via-black/15 to-transparent"
+        />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute bottom-4 left-1/2 h-4 w-28 -translate-x-1/2 rounded-full bg-black/55 blur-md"
+        />
+        <Image
+          src={asset.src}
+          alt={asset.alt}
+          fill
+          sizes={sizes}
+          priority={priority}
+          className={`object-contain p-4 drop-shadow-[0_14px_24px_rgba(0,0,0,0.68)] transition-transform duration-700 ease-out group-hover:scale-[1.04] ${imgClassName}`}
+        />
+      </div>
+    );
+  }
+
   if (asset.src) {
     return (
       <div className={`relative overflow-hidden bg-espresso ${className}`}>

@@ -1,4 +1,6 @@
 import Link from "next/link";
+import Image from "next/image";
+import { MEDIA } from "@/data/media";
 import { VENUE } from "@/data/venue";
 import { IS_TEMPORARY_PREVIEW_URL } from "@/lib/site";
 
@@ -12,11 +14,29 @@ export function Footer() {
         <div className="grid gap-10 md:grid-cols-12">
           {/* Brand Column */}
           <div className="md:col-span-5">
-            <p className="font-serif text-2xl tracking-[0.24em] text-cream uppercase">
-              BASSOO
-            </p>
-            <p className="mt-1 text-[10px] tracking-[0.26em] text-amber uppercase">
-              Siargao Coffee Bar · Cafe by Day, Cocktails &amp; Cigars by Night
+            <div className="flex items-center gap-3.5">
+              {MEDIA.brandMarkNight.src ? (
+                <span className="relative h-11 w-16 shrink-0">
+                  <Image
+                    src={MEDIA.brandMarkNight.src}
+                    alt="BASSOO Siargao martini glass and coffee cup emblem"
+                    fill
+                    sizes="64px"
+                    className="object-contain"
+                  />
+                </span>
+              ) : null}
+              <div>
+                <p className="font-serif text-2xl leading-none tracking-[0.24em] text-cream uppercase">
+                  BASSOO
+                </p>
+                <p className="mt-1.5 text-[10px] tracking-[0.24em] whitespace-nowrap text-amber uppercase">
+                  Siargao · Coffee &amp; Bar
+                </p>
+              </div>
+            </div>
+            <p className="mt-3 text-[11px] tracking-[0.14em] text-cream/60 uppercase">
+              Cafe by Day, Cocktails &amp; Cigars by Night
             </p>
             <p className="mt-4 max-w-sm text-xs leading-relaxed text-cream/68">
               {VENUE.address.full}.<br />

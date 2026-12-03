@@ -1,5 +1,8 @@
 export type MediaSlotId =
   | "avatar"
+  | "brandMarkDay"
+  | "brandMarkNight"
+  | "brandEmblemNight"
   | "heroDay"
   | "heroNight"
   | "storyVertical"
@@ -11,6 +14,7 @@ export type MediaSlotId =
   | "sigAfamBridge"
   | "humidorCigars"
   | "spiritYamazaki"
+  | "spiritNikkaCoffey"
   | "spiritClaseAzul"
   | "spiritConejos"
   | "spiritHavana"
@@ -30,6 +34,8 @@ export interface MediaAsset {
   /** Self-hosted path under /public/media/... or null when login-walled */
   src: string | null;
   videoSrc?: string | null;
+  /** "bottle" renders centered object-contain on a dark warm-amber studio backdrop */
+  presentation?: "cover" | "bottle";
   alt: string;
   eyebrow: string;
   placeholderTitle: string;
@@ -40,19 +46,46 @@ export interface MediaAsset {
 
 /**
  * Authentic Bassoo media manifest.
- * STRICT RULE: Zero generative AI imagery. Every non-null `src` is an authentic
- * Bassoo photograph scraped from Bassoo's verified Google Maps / Threads / Facebook
- * listings and self-hosted under `/public/media/`.
+ * STRICT RULE: Zero generative AI imagery. Venue photos are authentic Bassoo
+ * photographs self-hosted under `/public/media/`, and Top-Shelf Vault spirit
+ * cards use official studio bottle cutouts self-hosted under `/public/media/spirits/`.
  */
 export const MEDIA: Record<MediaSlotId, MediaAsset> = {
   avatar: {
     slot: "avatar",
-    src: "/media/bassoo-avatar.webp",
-    alt: "BASSOO Siargao Coffee Bar neon emblem featuring martini glass and coffee cup",
+    src: "/media/bassoo-emblem-cream.webp",
+    alt: "BASSOO Siargao Coffee Bar emblem featuring martini glass and coffee cup",
     eyebrow: "BASSOO · SIARGAO",
     placeholderTitle: "BASSOO",
     placeholderSubtitle: "Coffee Bar · General Luna",
-    dropInPath: "public/media/bassoo-avatar.webp",
+    dropInPath: "public/media/bassoo-emblem-cream.webp",
+  },
+  brandMarkDay: {
+    slot: "brandMarkDay",
+    src: "/media/bassoo-mark-oxblood.webp",
+    alt: "BASSOO Siargao martini glass and coffee cup icon mark",
+    eyebrow: "BASSOO · SIARGAO",
+    placeholderTitle: "BASSOO",
+    placeholderSubtitle: "Coffee Bar · General Luna",
+    dropInPath: "public/media/bassoo-mark-oxblood.webp",
+  },
+  brandMarkNight: {
+    slot: "brandMarkNight",
+    src: "/media/bassoo-mark-cream.webp",
+    alt: "BASSOO Siargao martini glass and coffee cup icon mark",
+    eyebrow: "BASSOO · SIARGAO",
+    placeholderTitle: "BASSOO",
+    placeholderSubtitle: "Coffee Bar · General Luna",
+    dropInPath: "public/media/bassoo-mark-cream.webp",
+  },
+  brandEmblemNight: {
+    slot: "brandEmblemNight",
+    src: "/media/bassoo-emblem-cream.webp",
+    alt: "BASSOO Siargao Coffee Bar official full emblem",
+    eyebrow: "BASSOO · SIARGAO",
+    placeholderTitle: "BASSOO",
+    placeholderSubtitle: "Coffee Bar · General Luna",
+    dropInPath: "public/media/bassoo-emblem-cream.webp",
   },
   heroDay: {
     slot: "heroDay",
@@ -148,57 +181,73 @@ export const MEDIA: Record<MediaSlotId, MediaAsset> = {
   },
   spiritYamazaki: {
     slot: "spiritYamazaki",
-    src: "/media/spirit-yamazaki.webp",
-    alt: "The Yamazaki Distiller's Reserve Japanese Single Malt Whisky on Bassoo's backlit shelf",
+    src: "/media/spirits/yamazaki-distillers-reserve.webp",
+    presentation: "bottle",
+    alt: "The Yamazaki Distiller's Reserve Japanese Single Malt Whisky bottle",
     eyebrow: "JAPANESE SINGLE MALT",
     placeholderTitle: "The Yamazaki",
     placeholderSubtitle: "Distiller's Reserve · Suntory Single Malt Whisky",
-    dropInPath: "public/media/spirit-yamazaki.webp",
+    dropInPath: "public/media/spirits/yamazaki-distillers-reserve.webp",
+  },
+  spiritNikkaCoffey: {
+    slot: "spiritNikkaCoffey",
+    src: "/media/spirits/nikka-coffey-grain.webp",
+    presentation: "bottle",
+    alt: "Nikka Coffey Grain Japanese Whisky bottle",
+    eyebrow: "JAPANESE GRAIN WHISKY",
+    placeholderTitle: "Nikka Coffey Grain",
+    placeholderSubtitle: "Miyagikyo Distillery · Coffey Still Whisky",
+    dropInPath: "public/media/spirits/nikka-coffey-grain.webp",
   },
   spiritClaseAzul: {
     slot: "spiritClaseAzul",
-    src: "/media/spirit-clase-azul.webp",
-    alt: "Clase Azul Reposado hand-painted ceramic decanters on Bassoo's backlit agave shelf",
+    src: "/media/spirits/clase-azul-reposado.webp",
+    presentation: "bottle",
+    alt: "Clase Azul Reposado hand-painted ceramic tequila decanter",
     eyebrow: "HIGHLAND AGAVE · MEXICO",
     placeholderTitle: "Clase Azul Reposado",
     placeholderSubtitle: "100% Blue Weber Agave · 8-Month Oak Rest",
-    dropInPath: "public/media/spirit-clase-azul.webp",
+    dropInPath: "public/media/spirits/clase-azul-reposado.webp",
   },
   spiritConejos: {
     slot: "spiritConejos",
-    src: "/media/spirit-clase-azul.webp",
-    alt: "400 Conejos Joven Mezcal alongside agave spirits on Bassoo's bar shelf",
+    src: "/media/spirits/400-conejos-joven.webp",
+    presentation: "bottle",
+    alt: "400 Conejos Joven Artisanal Oaxaca Mezcal bottle",
     eyebrow: "ARTISANAL MEZCAL · OAXACA",
     placeholderTitle: "400 Conejos",
     placeholderSubtitle: "Espadín Agave · Gentle Woodsmoke & Citrus",
-    dropInPath: "public/media/spirit-400-conejos.webp",
+    dropInPath: "public/media/spirits/400-conejos-joven.webp",
   },
   spiritHavana: {
     slot: "spiritHavana",
-    src: "/media/spirit-kasa-kana.webp",
-    alt: "Havana Club Añejo 7 Años, Rhum J.M, and Kasa Kaña Morena on Bassoo's rum shelf",
+    src: "/media/spirits/havana-club-7.webp",
+    presentation: "bottle",
+    alt: "Havana Club Añejo 7 Años Aged Cuban Rum bottle",
     eyebrow: "CUBAN AÑEJO RUM",
     placeholderTitle: "Havana Club 7",
     placeholderSubtitle: "Añejo 7 Años · Cocoa, Vanilla & Cedar Tobacco",
-    dropInPath: "public/media/spirit-havana-club-7.webp",
+    dropInPath: "public/media/spirits/havana-club-7.webp",
   },
   spiritRhumJM: {
     slot: "spiritRhumJM",
-    src: "/media/spirit-kasa-kana.webp",
-    alt: "Rhum J.M Martinique Agricole Rum on Bassoo's backlit rum shelf",
+    src: "/media/spirits/rhum-jm-vsop.webp",
+    presentation: "bottle",
+    alt: "Rhum J.M V.S.O.P Martinique AOC Rhum Agricole bottle",
     eyebrow: "RHUM AGRICOLE · MARTINIQUE",
-    placeholderTitle: "Rhum J.M",
+    placeholderTitle: "Rhum J.M V.S.O.P",
     placeholderSubtitle: "AOC Martinique · Fresh Sugarcane & Toasted Spice",
-    dropInPath: "public/media/spirit-rhum-jm.webp",
+    dropInPath: "public/media/spirits/rhum-jm-vsop.webp",
   },
   spiritKasaKana: {
     slot: "spiritKasaKana",
-    src: "/media/spirit-kasa-kana.webp",
-    alt: "Kasa Kaña Morena Filipino Craft Rum illuminated on Bassoo's bar shelf",
+    src: "/media/spirits/kasa-kana-morena.webp",
+    presentation: "bottle",
+    alt: "Kasa Kaña Morena Philippine Sugarcane Craft Rum bottle",
     eyebrow: "FILIPINO CRAFT RUM",
     placeholderTitle: "Kasa Kaña Morena",
-    placeholderSubtitle: "Philippine Small-Batch Rum · Roasted Molasses & Warm Oak",
-    dropInPath: "public/media/spirit-kasa-kana.webp",
+    placeholderSubtitle: "Philippine Small-Batch Rum · Fresh Sugarcane & Rainforest Oak",
+    dropInPath: "public/media/spirits/kasa-kana-morena.webp",
   },
   bentoMenu: {
     slot: "bentoMenu",
